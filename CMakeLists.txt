@@ -29,3 +29,4 @@ endif()
 
 # Подпроекты
 add_subdirectory(client_server)
+add_subdirectory(rock_paper_scissors)
