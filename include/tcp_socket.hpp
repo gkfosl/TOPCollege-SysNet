@@ -91,6 +91,13 @@ public:
         send(sock_, data.c_str(), static_cast<netsize_t>(data.size()), 0);
     }
 
+    // Остановка обмена данными: разблокирует recv, ожидающий в другом потоке
+    // (2 - это SHUT_RDWR в Unix и SD_BOTH в Windows)
+    void Shutdown()
+    {
+        shutdown(sock_, 2);
+    }
+
     // Получение данных; пустая строка означает, что соединение закрыто (или ошибка)
     std::string Receive(size_t max_size = 64)
     {
@@ -142,6 +149,7 @@ public:
     using TcpSocket::Connect;
     using TcpSocket::Send;
     using TcpSocket::Receive;
+    using TcpSocket::Shutdown;
 };
 
 // Серверу нужны привязка, прослушивание и принятие подключений.
